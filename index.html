@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#190b15">
+<title>A Little Surprise for Lekaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="petalOuter" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ff9ca9"/><stop offset=".24" stop-color="#d83d60"/><stop offset=".65" stop-color="#851334"/><stop offset="1" stop-color="#3b0d26"/></linearGradient>
+ <linearGradient id="petalInner" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ffb1b8"/><stop offset=".22" stop-color="#f15a73"/><stop offset=".6" stop-color="#a7193e"/><stop offset="1" stop-color="#510d2a"/></linearGradient>
+ <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a89b73"/><stop offset=".3" stop-color="#626d53"/><stop offset="1" stop-color="#253a32"/></linearGradient>
+ <g id="leaf">
+  <path d="M0 0 Q13 -33 51 -43 Q46 -12 0 0Z" fill="url(#leafFill)" stroke="#a49a70" stroke-width=".7"/>
+  <path d="M0 0 Q26 -19 51 -43 M14 -10 L14 -22 M23 -17 L25 -31 M31 -24 L36 -37 M17 -12 L30 -11 M27 -21 L39 -20" fill="none" stroke="#c0ac80" stroke-width=".65" opacity=".65"/>
+ </g>
+ <g id="rose">
+  <g fill="url(#petalOuter)" stroke="#f58193" stroke-width=".8" stroke-opacity=".56">
+   <path d="M-70 9 Q-91 -19 -61 -37 Q-48 -48 -30 -41 Q-23 -66 5 -59 Q28 -68 47 -43 Q76 -41 75 -15 Q91 7 69 26 Q56 48 30 47 Q7 66 -15 50 Q-48 56 -60 34 Q-77 28 -70 9Z"/>
+   <path d="M-66 -25 Q-43 -53 -16 -39 Q-2 -28 2 10 Q-26 30 -53 13 Q-72 1 -66 -25Z"/>
+   <path d="M20 -43 Q49 -54 65 -28 Q84 -7 61 15 Q43 32 8 20 Q35 -2 20 -43Z"/>
+   <path d="M-70 4 Q-49 5 -30 17 Q-9 30 19 18 Q44 5 68 4 Q74 33 42 43 Q17 61 -8 48 Q-48 50 -70 4Z"/>
+  </g>
+  <g fill="url(#petalInner)" stroke="#ff9eaa" stroke-width=".85" stroke-opacity=".66">
+   <path d="M-46 -24 Q-42 -44 -17 -45 Q1 -52 17 -40 Q37 -42 47 -22 Q52 -5 31 12 Q4 28 -21 13 Q-49 3 -46 -24Z"/>
+   <path d="M-48 -24 Q-30 -35 -12 -21 Q5 -7 15 10 Q-10 23 -32 8 Q-48 -4 -48 -24Z"/>
+   <path d="M11 -38 Q31 -42 42 -25 Q51 -12 34 2 Q20 15 0 13 Q23 -3 11 -38Z"/>
+   <path d="M-36 1 Q-16 1 -3 9 Q15 14 39 -1 Q35 18 14 24 Q-11 30 -36 1Z"/>
+   <path d="M-27 -22 Q-18 -38 0 -36 Q17 -38 25 -24 Q32 -10 15 0 Q0 13 -17 2 Q-31 -6 -27 -22Z"/>
+   <path d="M-26 -21 Q-12 -28 0 -17 Q9 -10 14 0 Q-4 8 -17 -1 Q-26 -9 -26 -21Z"/>
+   <path d="M0 -32 Q17 -33 23 -20 Q27 -8 10 -2 Q17 -15 0 -32Z"/>
+   <path d="M-14 -21 Q-7 -31 5 -26 Q17 -22 13 -12 Q9 -4 -2 -5 Q-14 -9 -14 -21Z"/>
+   <path d="M-11 -20 Q0 -24 7 -17 Q12 -10 2 -8 Q-5 -10 -5 -17 Q1 -20 4 -15 Q0 -16 0 -13"/>
+  </g>
+  <g fill="none" stroke="#ffb0b5" stroke-width=".7" opacity=".35">
+   <path d="M-62 -20 Q-50 -30 -38 -29 M-58 12 Q-36 15 -20 29 M-42 29 Q-15 48 9 40 M40 30 Q56 23 61 13 M29 -33 Q43 -28 44 -16 M-22 -31 Q-12 -39 0 -38 M-29 4 Q-13 18 3 17"/>
+  </g>
+ </g>
+</defs>
+</svg>
+<div class="atmosphere" aria-hidden="true"><div class="lightwash"></div><div class="grain"></div><div id="particles"></div></div>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><span class="monogram">L<span>.</span></span><span class="brand-name">A LITTLE SURPRISE</span></div>
+ <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Turn sound on"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+</header>
+<main id="stage">
+ <section class="scene active welcome" data-scene="0" aria-labelledby="welcome-title">
+  <div class="welcome-copy reveal">
+   <div class="eyebrow"><span class="line"></span> A NEW YEAR GIFT</div>
+   <h1 id="welcome-title">Hello,<br><em>Lekaa</em><span class="period">.</span></h1>
+   <p class="subtitle">Something beautiful is waiting for you...</p>
+   <button class="primary" data-next="1" type="button">Discover Your Surprise <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="botanical hero-botanical" aria-hidden="true"></div>
+  <span class="art-caption" aria-hidden="true">FIG. 01 <b>✦</b> ROSE STUDY</span>
+ </section>
+ <section class="scene centered gift-scene" data-scene="1" aria-labelledby="gift-title" hidden>
+  <div class="scene-heading reveal"><div class="eyebrow centered-label"><span class="line"></span> THE GIFT <span class="line"></span></div><h2 id="gift-title">A Little Gift for You</h2><p class="subtitle">Made with care, just for you.</p></div>
+  <button class="gift-button" id="gift" type="button" aria-label="Open the gift">
+   <span class="gift-glow"></span>
+   <span class="gift-object">
+    <span class="box-front"><i class="ribbon"></i></span><span class="box-side"></span>
+    <span class="gift-lid"><i class="lid-ribbon"></i><i class="bow bow-left"></i><i class="bow bow-right"></i><i class="knot"></i></span>
+   </span>
+  </button>
+  <div class="bouquet" aria-hidden="true"></div>
+  <p class="hint"><span class="pulse-dot"></span> Tap the gift to open it</p>
+ </section>
+ <section class="scene centered card-scene" data-scene="2" aria-labelledby="card-title" hidden>
+  <article class="glass-card reveal">
+   <div class="card-flower left" aria-hidden="true"><svg viewBox="-90 -75 180 150"><use href="#rose"/></svg></div>
+   <div class="card-flower right" aria-hidden="true"><svg viewBox="-90 -75 180 150"><use href="#rose"/></svg></div>
+   <div class="eyebrow centered-label"><span class="line"></span> NEW YEAR GREETINGS <span class="line"></span></div>
+   <h2 id="card-title">Happy New Year, Lekaa! <span class="sparkle">✧</span></h2>
+   <div class="arabic" lang="ar" dir="rtl">
+    <p>كل سنة وأنتِ طيبة يا لقاء ❤️</p>
+    <p>سنة جديدة سعيدة عليكِ، وأتمنى تكون سنة مليانة فرحة ونجاح وراحة بال، وتحققي فيها كل حاجة نفسك فيها.</p>
+    <p>أتمنى أيامك الجاية تكون أجمل، وتكون مليانة لحظات حلوة وذكريات تستاهل تتحكي، وتفضلي دايمًا مبسوطة ومحققة كل اللي بتحلمي بيه.</p>
+    <p>يارب السنة دي تكون بداية لحاجات جميلة كتير في حياتك، وتكون أحلى من كل السنين اللي فاتت.</p>
+   </div>
+   <p class="card-sign">Wishing you 365 beautiful days!</p>
+   <button class="primary" data-next="3" type="button">Continue to Your Surprise <span aria-hidden="true">→</span></button>
+  </article>
+ </section>
+ <section class="scene centered letter-scene" data-scene="3" aria-labelledby="letter-title" hidden>
+  <div id="envelope-intro">
+   <div class="scene-heading reveal"><div class="eyebrow centered-label"><span class="line"></span> THE SECRET LETTER <span class="line"></span></div><h2 id="letter-title">One More Thing...</h2><p class="subtitle">A Special Message for You</p></div>
+   <div class="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-flap"></div><div class="env-front"></div><div class="seal">✿</div></div>
+   <button id="open-letter" class="primary" type="button">Open Your Letter <span aria-hidden="true">→</span></button>
+  </div>
+  <article id="letter-paper" class="letter-paper" hidden>
+   <div class="eyebrow centered-label"><span class="line"></span> A PERSONAL LETTER <span class="line"></span></div>
+   <div class="arabic" lang="ar" dir="rtl">
+    <p>لقاء ❤️</p>
+    <p>حبيت أعملك حاجة مختلفة شوية بمناسبة السنة الجديدة، بدل التهنئة التقليدية، وتكون ليكي هدية صغيرة معمول فيها شوية مجهود واهتمام.</p>
+    <p>يمكن هي مجرد صفحة على الإنترنت، لكن كل تفصيلة فيها معمولة علشان تكون تجربة لطيفة ومختلفة ليكي.</p>
+    <p>أتمنى تفضلي دايمًا بنفس روحك الحلوة، وتفضلي محاطة بالناس اللي بتحبك وبتتمنالك الخير.</p>
+    <p>وخليكي فاكرة إنك تستاهلي كل حاجة جميلة في الدنيا، وإن شاء الله السنة الجديدة تحمل ليكي فرص وأيام أحلى بكتير.</p>
+    <p>كل سنة وأنتِ بخير يا لقاء 🌹</p>
+   </div>
+   <p class="card-sign">Made especially for you.</p>
+   <button class="primary" data-next="4" type="button">See the Final Scene <span aria-hidden="true">→</span></button>
+  </article>
+ </section>
+ <section class="scene centered final-scene" data-scene="4" aria-labelledby="final-title" hidden>
+  <div class="garden" aria-hidden="true"></div>
+  <div class="final-copy reveal"><div class="eyebrow centered-label"><span class="line"></span> WITH WARM WISHES <span class="line"></span></div>
+   <h2 id="final-title">For You, <em>Lekaa</em> <span class="sparkle">🌹</span></h2>
+   <p class="final-sub">May your year bloom beautifully.</p>
+   <p class="subtitle">Keep smiling, keep shining, and keep being wonderful.</p>
+   <button class="primary" data-next="0" type="button">Experience Again <span aria-hidden="true">↻</span></button>
+  </div>
+ </section>
+</main>
+<footer class="bottom"><div class="progress"><span id="chapter">01 / 05</span><div class="track"><i id="progress-fill"></i></div><span id="chapter-name">Welcome</span></div><span id="credit">A DIGITAL NEW YEAR GIFT</span></footer>
+<div id="transition" aria-hidden="true"></div>
+<div class="sr-only" id="announce" aria-live="polite"></div>
+</div>
+</body>
+</html>
